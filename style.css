@@ -1,0 +1,404 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #100916;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+}
+
+.background-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #8b315f;
+    filter: blur(150px);
+    opacity: 0.18;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff2d8;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.8);
+    }
+}
+
+#floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+    color: #e8a2b6;
+    animation: floatUp linear forwards;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+section {
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.small-label {
+    color: #d9b879;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.welcome-screen h1,
+.final-screen h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(38px, 8vw, 70px);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: #e9a6b8;
+}
+
+.welcome-screen p,
+.envelope-screen p,
+.final-intro {
+    color: #c8b8ca;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.heart-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 45px 0 30px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.big-heart {
+    color: #e89bb0;
+    font-size: 105px;
+    line-height: 1;
+    animation: heartbeat 1.2s infinite;
+    text-shadow: 0 0 30px #e89bb0;
+    z-index: 2;
+}
+
+.heart-glow {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    background: #d64c80;
+    filter: blur(60px);
+    opacity: 0.5;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+button {
+    border: 1px solid #d9b879;
+    background: linear-gradient(135deg, #e9c991, #c88a9e);
+    color: #251421;
+    padding: 13px 30px;
+    border-radius: 40px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 25px;
+    box-shadow: 0 8px 30px #d9b87922;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px #e9a6b844;
+}
+
+.bottom-note {
+    position: absolute;
+    bottom: 30px;
+    color: #76677d;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* الظرف */
+
+.envelope-screen h2 {
+    font-family: 'Amiri', serif;
+    font-size: 38px;
+    color: #e9a6b8;
+    margin-bottom: 10px;
+}
+
+.envelope {
+    width: 260px;
+    height: 175px;
+    position: relative;
+    margin: 65px 0 25px;
+    background: #b88b67;
+    border-radius: 5px;
+    box-shadow: 0 20px 60px #0008;
+    cursor: pointer;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #bd9574;
+}
+
+.letter-preview {
+    position: absolute;
+    width: 90%;
+    height: 145px;
+    background: #fff0d6;
+    color: #7a4055;
+    top: 5px;
+    left: 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Amiri', serif;
+    font-size: 25px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #d3aa84;
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #e0bb97;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 0.8s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-seal {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+    width: 42px;
+    height: 42px;
+    background: #9e4965;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: #f4d8b0;
+    border: 2px solid #d7ad7c;
+}
+
+/* الرسالة */
+
+.message-screen {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+.letter-paper {
+    max-width: 650px;
+    width: 100%;
+    padding: 45px 35px;
+    background: linear-gradient(145deg, #fff6e8, #f0dfcc);
+    color: #4a2c3c;
+    border-radius: 5px;
+    box-shadow: 0 20px 80px #0007;
+    position: relative;
+    text-align: right;
+}
+
+.letter-decoration {
+    color: #bb718a;
+    font-size: 35px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.letter-paper h2 {
+    text-align: center;
+    font-family: 'Amiri', serif;
+    font-size: 37px;
+    color: #9e4965;
+    margin-bottom: 25px;
+}
+
+.letter-paper p {
+    font-size: 14px;
+    line-height: 2.5;
+    margin-bottom: 17px;
+}
+
+.letter-paper .special-line {
+    color: #a33d66;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.signature {
+    margin-top: 30px;
+    font-family: 'Amiri', serif;
+    font-size: 20px;
+    text-align: left;
+}
+
+.signature span {
+    color: #bd6486;
+}
+
+/* النهاية */
+
+.final-screen h1 {
+    margin-bottom: 5px;
+}
+
+.wishes {
+    width: 100%;
+    max-width: 800px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 45px;
+}
+
+.wish-card {
+    padding: 25px 12px;
+    border: 1px solid #d9b87944;
+    background: #ffffff08;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.wish-card:hover {
+    transform: translateY(-7px);
+    background: #ffffff12;
+}
+
+.wish-card span {
+    color: #e9a6b8;
+    font-size: 27px;
+}
+
+.wish-card h3 {
+    color: #e8c991;
+    margin: 10px 0;
+}
+
+.wish-card p {
+    color: #bdaebe;
+    font-size: 11px;
+}
+
+.final-message {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    margin-top: 50px;
+    line-height: 2;
+    color: #e9a6b8;
+}
+
+.final-message div {
+    font-size: 18px;
+    color: #d8c6d9;
+}
+
+.final-message span {
+    display: block;
+    color: #e9a6b8;
+    font-size: 35px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@media (max-width: 600px) {
+
+    .wishes {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+    }
+
+    .letter-paper {
+        padding: 35px 22px;
+    }
+
+    .letter-paper p {
+        font-size: 13px;
+    }
+
+    .envelope {
+        transform: scale(0.9);
+    }
+
+}

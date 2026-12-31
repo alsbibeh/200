@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>إلى سرين ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+    <div id="stars"></div>
+    <div id="floating-hearts"></div>
+
+    <!-- شاشة البداية -->
+
+    <section class="welcome-screen" id="welcome">
+
+        <div class="small-label">
+            A SPECIAL MESSAGE
+        </div>
+
+        <h1>
+            في شخص عنده إلك
+            <span>رسالة...</span>
+        </h1>
+
+        <p>
+            قبل ما تبلش السنة الجديدة،
+            في كلام حاب يوصل لقلبك.
+        </p>
+
+        <div class="heart-container" id="heartButton">
+            <div class="big-heart">♥</div>
+            <div class="heart-glow"></div>
+        </div>
+
+        <button id="startButton">
+            اضغطي على القلب ♡
+        </button>
+
+        <div class="bottom-note">
+            SOME WORDS COME FROM THE HEART
+        </div>
+
+    </section>
+
+
+    <!-- شاشة الظرف -->
+
+    <section class="envelope-screen hidden" id="envelopeScreen">
+
+        <div class="small-label">
+            JUST FOR YOU
+        </div>
+
+        <h2>وصلتلك رسالة يا سرين</h2>
+
+        <p>رسالة صغيرة مخبّاية بين السطور...</p>
+
+        <div class="envelope" id="envelope">
+
+            <div class="envelope-back"></div>
+
+            <div class="letter-preview">
+                <span>إلى سرين ♡</span>
+            </div>
+
+            <div class="envelope-front"></div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-seal">S</div>
+
+        </div>
+
+        <button id="openLetter">
+            افتحي رسالتك ♡
+        </button>
+
+    </section>
+
+
+    <!-- الرسالة -->
+
+    <section class="message-screen hidden" id="messageScreen">
+
+        <div class="small-label">
+            FROM MY HEART TO YOURS
+        </div>
+
+        <div class="letter-paper">
+
+            <div class="letter-decoration">♡</div>
+
+            <h2>إلى سرين...</h2>
+
+            <p>
+                ما بعرف كيف أبدأ، بس بعرف إني حبيت
+                أختم هالسنة بكلمات إلك إنتِ بالذات.
+            </p>
+
+            <p>
+                في أشخاص وجودهم لحاله بضيف للحياة
+                لون مختلف، وإنتِ من الناس اللي
+                بتخلّي الابتسامة إلها معنى أجمل.
+            </p>
+
+            <p>
+                بتمنى تظلي مبسوطة، وتحققي كل
+                إشي بتحلمي فيه، وما تشوفي بيوم
+                إلا الخير والفرح.
+            </p>
+
+            <p>
+                ومع بداية سنة جديدة، بتمنى تكون
+                أيامك أجمل، وقلبك مرتاح،
+                وضحكتك ما تفارق وجهك.
+            </p>
+
+            <p class="special-line">
+                ويمكن أجمل أمنية عندي...
+                إني أكون سبب بابتسامة إلك.
+            </p>
+
+            <div class="signature">
+                من شخص بتمنالك كل الحب والخير
+                <span>♡</span>
+            </div>
+
+        </div>
+
+        <button id="nextButton">
+            وفي كمان إشي... ♡
+        </button>
+
+    </section>
+
+
+    <!-- الأمنيات -->
+
+    <section class="final-screen hidden" id="finalScreen">
+
+        <div class="small-label">
+            WELCOME 2027
+        </div>
+
+        <h1>
+            سنة حلوة
+            <span>يا سرين</span>
+        </h1>
+
+        <p class="final-intro">
+            هاي أمنياتي إلك بالسنة الجديدة...
+        </p>
+
+        <div class="wishes">
+
+            <div class="wish-card">
+                <span>✦</span>
+                <h3>السعادة</h3>
+                <p>ترافقك بكل يوم وكل لحظة.</p>
+            </div>
+
+            <div class="wish-card">
+                <span>🌹</span>
+                <h3>الحب</h3>
+                <p>يملأ قلبك ويحيط فيكِ.</p>
+            </div>
+
+            <div class="wish-card">
+                <span>♡</span>
+                <h3>الأحلام</h3>
+                <p>كل حلم بقلبك يصير حقيقة.</p>
+            </div>
+
+        </div>
+
+        <div class="final-message">
+            كل عام وإنتِ بخير يا سرين
+            <div>وكل سنة وإنتِ أجمل من السنة اللي قبلها.</div>
+            <span>♥</span>
+        </div>
+
+        <button id="replayButton">
+            أعيدي المفاجأة ♡
+        </button>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
